@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qgis_disappearance"
+version = "0.1"
+description = "QGIS Disappearance for Objects"
+authors = [{ name="Roman Sermiagin", email="roman.sermiagin@gmail.com"}]
+dependencies = [
+    "rasterio",
+    "numpy",
+    "gdal",
+    "scikit-image",
+    "torch",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]

@@ -1,6 +1,6 @@
 from qgis.gui import QgsMapTool, QgsRubberBand
 from qgis.PyQt.QtCore import Qt
-from qgis.core import QgsGeometry, QgsPointXY, QgsWkbTypes, QgsProject
+from qgis.core import QgsGeometry, QgsPointXY, QgsWkbTypes
 
 class PolygonCaptureTool(QgsMapTool):
     def __init__(self, canvas, callback):

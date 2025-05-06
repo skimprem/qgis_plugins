@@ -1,92 +1,143 @@
 # Disappearance
 
+Disappearance - плагин для QGIS, позволяющий удалять объекты с растровых
+изображений с помощью методов машинного обучения (inpainting). Основан на модели
+LaMa (Resolution-robust Large Mask Inpainting) и интегрирован в интерфейс QGIS
+для удобного использования.
 
+## 📌 Основные возможности
 
-## Getting started
+- Выделение области на растровом изображении и автоматическое удаление объектов
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- Интеграция с моделью LaMa для семантически корректного восстановления изображения
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Поддержка GeoTIFF и других геопривязанных форматов
 
-## Add your files
+- Настраиваемый интерфейс
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- Восстановление геопривязки после обработки
+
+## 🧩 Установка
+
+### ⚙️ 1. Установка PyTorch с поддержкой CUDA для запуска LaMa внутри QGIS
+
+Плагин использует модель LaMa для удаления объектов с изображений. Для её
+корректной работы необходим PyTorch с поддержкой GPU (CUDA).
+
+Если вы используете **QGIS с системным Python (например, `/usr/bin/python3.12`)**, выполните следующие шаги:
+
+#### 🔹 1.1 Удалите установленную через APT CPU-версию PyTorch (если есть):
+
+```bash
+sudo apt remove python3-torch
+```
+
+#### 🔹 1.2 Установите PyTorch с поддержкой CUDA 12.1:
+
+```bash
+pip3 install --user torch torchvision torchaudio \
+  --index-url https://download.pytorch.org/whl/cu121 \
+  --break-system-packages
+```
+
+⚠️ Ключ `--break-system-packages` используется для обхода ограничений PEP 668,
+которые запрещают установку pip-пакетов в системный Python.
+Установка с флагом `--user` безопасна, так как пакеты устанавливаются в `~/.local`.
+
+####  🔹 1.3 Проверка установки
+
+Открой консоль Python (в терминале или в QGIS) и выполните:
+
+```python
+import torch
+print(torch.__version__)
+print(torch.version.cuda)
+print(torch.cuda.is_available())
+```
+
+Если всё установлено корректно, вы увидите:
+
+```python
+2.2.2
+12.1
+True
+```
+
+## ⚙️ 2. Установка пакета
+
+Через pip (с установкой зависимостей)
 
 ```
-cd existing_repo
-git remote add origin https://git.qgeo.kz/Roman/disappearance.git
-git branch -M master
-git push -uf origin master
+git clone https://git.qgeo.kz/Roman/disappearance.git
+cd disappearance
+pip install --user . --break-system-packages
 ```
 
-## Integrate with your tools
+Установка в директорию плагинов QGIS
 
-- [ ] [Set up project integrations](http://git.qgeo.kz/Roman/disappearance/-/settings/integrations)
+```bash
+make install-dev
+```
 
-## Collaborate with your team
+Требования:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+- Python ≥ 3.8
 
-## Test and Deploy
+- QGIS ≥ 3.x
 
-Use the built-in continuous integration in GitLab.
+- Зависимости устанавливаются автоматически (rasterio, numpy, scikit-image,
+torch, gdal и др.)
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## 🚀 Использование
 
-***
+- Откройте QGIS и загрузите растровое изображение.
 
-# Editing this README
+- Активируйте плагин Disappearance из панели "Плагины".
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- Выделите полигон вокруг объекта, который нужно удалить.
 
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- Модель автоматически "заполнит" область фоном с сохранением геопривязки.
 
-## Name
-Choose a self-explaining name for your project.
+- Результат сохраняется в файл с заданным именем.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## ⚙️ Настройки
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Плагин предоставляет интерфейс настройки, в котором можно указать:
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- Путь к исполняемому скрипту LaMa (если используется отдельно)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+- Поведение при сохранении (перезапись, создание копии)
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+- Папку для временных файлов
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## 🧪 Тестирование
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+make test
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 📦 Структура проекта
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```
+qgis_disappearance/
+├── main.py                # Основная точка входа QGIS-плагина
+├── tools/                 # Инструменты взаимодействия с пользователем
+├── utils/                 # Обработка GeoTIFF, геопривязки и моделей
+├── model/                 # Работа с моделью LaMa
+├── settings/              # GUI для настроек
+├── tests/                 # Юнит-тесты
+├── pyproject.toml         # Метаинформация пакета
+└── Makefile               # Сценарии установки
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 👥 Автор
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Роман Сермиягин — roman.sermiagin@gmail.com
 
-## License
-For open source projects, say how it is licensed.
+## 📃 Лицензия
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Этот проект лицензирован под лицензией MIT. См. LICENSE для деталей.
+
+## 📌 Статус проекта
+
+🔧 Активная разработка. Добро пожаловать к тестированию, использованию и предложениям!

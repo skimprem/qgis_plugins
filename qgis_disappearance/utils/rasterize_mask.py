@@ -1,56 +1,7 @@
-import os
-import numpy as np
 from osgeo import gdal, ogr, osr
 import tempfile
 import rasterio
 
-
-# def rasterize_polygon_to_mask(raster_layer, polygon_geom, output_path, inside_value=1, outside_value=0):
-
-#     # Получаем параметры исходного растра
-#     provider = raster_layer.dataProvider()
-#     extent = raster_layer.extent()
-#     width = raster_layer.width()
-#     height = raster_layer.height()
-#     crs = raster_layer.crs()
-
-#     # Создаём in-memory векторный слой
-#     driver = ogr.GetDriverByName('Memory')
-#     datasource = driver.CreateDataSource('wrk')
-#     layer = datasource.CreateLayer('polygon', geom_type=ogr.wkbPolygon)
-
-#     feature_defn = layer.GetLayerDefn()
-#     feature = ogr.Feature(feature_defn)
-#     geom = ogr.CreateGeometryFromWkb(polygon_geom.asWkb())
-#     feature.SetGeometry(geom)
-#     layer.CreateFeature(feature)
-
-#     # Создаём растр
-#     target_ds = gdal.GetDriverByName('GTiff').Create(output_path, width, height, 1, gdal.GDT_Byte)
-#     target_ds.SetGeoTransform([
-#         extent.xMinimum(),
-#         (extent.xMaximum() - extent.xMinimum()) / width,
-#         0,
-#         extent.yMaximum(),
-#         0,
-#         -(extent.yMaximum() - extent.yMinimum()) / height,
-#     ])
-#     srs = osr.SpatialReference()
-#     srs.ImportFromWkt(crs.toWkt())
-#     target_ds.SetProjection(srs.ExportToWkt())
-
-#     # Заполняем начально вне полигона
-#     band = target_ds.GetRasterBand(1)
-#     band.Fill(outside_value)
-
-#     # Растеризуем полигон
-#     gdal.RasterizeLayer(target_ds, [1], layer, burn_values=[inside_value])
-
-#     # Закрываем файлы
-#     band.FlushCache()
-#     target_ds.FlushCache()
-#     target_ds = None
-#     datasource = None
 
     
 def rasterize_polygon_to_mask(raster_path, polygon_geom, output_path=None, inside_value=1, outside_value=0):

@@ -2,7 +2,7 @@ import os
 import shutil
 import tempfile
 import rasterio
-from rasterio.windows import Window, from_bounds
+from rasterio.windows import Window
 from skimage.transform import resize
 import numpy as np
 

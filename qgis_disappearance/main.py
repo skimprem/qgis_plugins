@@ -1,8 +1,6 @@
-import os
-from qgis.PyQt.QtWidgets import QAction, QFileDialog
+from qgis.PyQt.QtWidgets import QAction
 from qgis.PyQt.QtGui import QIcon
 from qgis.utils import iface
-from qgis.core import Qgis, QgsMessageLog
 import shutil
 import torch
 

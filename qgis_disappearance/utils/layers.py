@@ -1,5 +1,5 @@
 from qgis.core import (
-    QgsVectorLayer, QgsFeature, QgsGeometry, QgsPointXY, QgsField,
+    QgsVectorLayer, QgsFeature, QgsGeometry, QgsField,
     QgsProject
 )
 from PyQt5.QtCore import QVariant
