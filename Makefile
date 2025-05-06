@@ -4,7 +4,7 @@ QGIS_PLUGIN_DIR = $(HOME)/.local/share/QGIS/QGIS3/profiles/default/python/plugin
 install:
 	pip install --user . --break-system-packages
 
-install-dev: install uninstall-plugin
+install-dev: uninstall-plugin
 	@echo "Installing to QGIS plugin directory..."
 	mkdir -p $(QGIS_PLUGIN_DIR)
 	rsync -av --exclude '__pycache__' --exclude '*.pyc' $(PLUGIN_NAME)/ $(QGIS_PLUGIN_DIR)
