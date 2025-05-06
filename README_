@@ -1,0 +1,43 @@
+## ⚙️ Установка PyTorch с поддержкой CUDA для запуска LaMa внутри QGIS
+
+Плагин использует модель LaMa для удаления объектов с изображений. Для её
+корректной работы необходим PyTorch с поддержкой GPU (CUDA).
+
+Если вы используете **QGIS с системным Python (например, `/usr/bin/python3.12`)**, выполните следующие шаги:
+
+### 🔹 1. Удалите установленную через APT CPU-версию PyTorch (если есть):
+
+```bash
+sudo apt remove python3-torch
+```
+
+### 🔹 2. Установите PyTorch с поддержкой CUDA 12.1:
+
+```bash
+pip3 install --user torch torchvision torchaudio \
+  --index-url https://download.pytorch.org/whl/cu121 \
+  --break-system-packages
+```
+
+⚠️ Ключ `--break-system-packages` используется для обхода ограничений PEP 668,
+которые запрещают установку pip-пакетов в системный Python.
+Установка с флагом `--user` безопасна, так как пакеты устанавливаются в `~/.local`.
+
+###  🔹 3. Проверка установки
+
+Открой консоль Python (в терминале или в QGIS) и выполните:
+
+```python
+import torch
+print(torch.__version__)
+print(torch.version.cuda)
+print(torch.cuda.is_available())
+```
+
+Если всё установлено корректно, вы увидите:
+
+```python
+2.2.2
+12.1
+True
+```
