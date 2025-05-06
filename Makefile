@@ -14,6 +14,3 @@ reinstall: install uninstall-plugin install-dev
 
 uninstall-plugin:
 	rm -rf $(QGIS_PLUGIN_DIR)
-
-test:
-	pytest tests/

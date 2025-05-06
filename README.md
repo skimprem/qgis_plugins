@@ -86,7 +86,7 @@ make install-dev
 - QGIS ≥ 3.x
 
 - Зависимости устанавливаются автоматически (rasterio, numpy, scikit-image,
-torch, gdal и др.)
+gdal и др.)
 
 ## 🚀 Использование
 
@@ -110,12 +110,6 @@ torch, gdal и др.)
 
 - Папку для временных файлов
 
-## 🧪 Тестирование
-
-```bash
-make test
-```
-
 ## 📦 Структура проекта
 
 ```
@@ -125,7 +119,6 @@ qgis_disappearance/
 ├── utils/                 # Обработка GeoTIFF, геопривязки и моделей
 ├── model/                 # Работа с моделью LaMa
 ├── settings/              # GUI для настроек
-├── tests/                 # Юнит-тесты
 ├── pyproject.toml         # Метаинформация пакета
 └── Makefile               # Сценарии установки
 ```
