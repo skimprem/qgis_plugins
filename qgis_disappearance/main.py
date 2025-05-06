@@ -6,15 +6,15 @@ from qgis.core import Qgis, QgsMessageLog
 import shutil
 import torch
 
-from .ui.settings_dialog import SettingsDialog
-from .tools.polygon_capture_tool import PolygonCaptureTool
-from .utils.rasterize_mask import rasterize_polygon_to_mask
-from .utils.memory import estimate_max_image_size_from_gpu
-from .utils.layers import add_centroid_layer, add_polygon_layer
-from .utils.geotif import crop_geotiff_by_pixels, apply_georeference, insert_geotiff_fragment
-from .utils.lama import run_lama_external
+from qgis_disappearance.ui.settings_dialog import SettingsDialog
+from qgis_disappearance.tools.polygon_capture_tool import PolygonCaptureTool
+from qgis_disappearance.utils.rasterize_mask import rasterize_polygon_to_mask
+from qgis_disappearance.utils.memory import estimate_max_image_size_from_gpu
+from qgis_disappearance.utils.layers import add_centroid_layer, add_polygon_layer
+from qgis_disappearance.utils.geotif import crop_geotiff_by_pixels, apply_georeference, insert_geotiff_fragment
+from qgis_disappearance.utils.lama import run_lama_external
 
-from .logger import get_logger
+from qgis_disappearance.logger import get_logger
 
 logger = get_logger()
 

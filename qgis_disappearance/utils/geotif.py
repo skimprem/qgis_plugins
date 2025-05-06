@@ -7,7 +7,7 @@ from skimage.transform import resize
 import numpy as np
 
 
-from mask_builder.logger import get_logger
+from qgis_disappearance.logger import get_logger
 
 logger = get_logger()
 
